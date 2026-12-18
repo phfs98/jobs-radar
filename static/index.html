@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Radar">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/icon-180.png">
+  <link rel="icon" href="/static/icon-180.png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/cv.css">
+  <title>Radar · vagas</title>
+</head>
+<body>
+  <!-- logo Radar (reutilizado via <use>) -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="radar-logo" viewBox="0 0 38 38">
+      <rect width="38" height="38" rx="10" fill="#111111"/>
+      <path d="M11 25a11 11 0 0 1 16-14" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M15.5 25a6.5 6.5 0 0 1 8.5-8.5" stroke="#ffffff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <circle cx="25" cy="25" r="3.6" fill="#C62020"/>
+    </symbol>
+  </svg>
+
+  <!-- LOGIN (só no modo rede) -->
+  <section id="login" class="screen center hidden">
+    <form id="login-form" class="login-card">
+      <svg class="brand-logo xl" aria-hidden="true"><use href="#radar-logo"/></svg>
+      <h1>Radar</h1>
+      <p class="muted">Digite a senha que apareceu no terminal do Mac.</p>
+      <input id="login-password" type="password" autocomplete="current-password" placeholder="Senha" required>
+      <button class="btn primary block" type="submit">Entrar</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- ESCOLHA DO PERFIL -->
+  <section id="home" class="screen center hidden">
+    <div class="home-inner">
+      <div class="brand"><svg class="brand-logo lg" aria-hidden="true"><use href="#radar-logo"/></svg><span class="brand-name lg">Radar</span></div>
+      <h1 class="home-title">Encontre a próxima vaga.<br><span class="accent-text">Sem perder nenhuma.</span></h1>
+      <p class="home-sub">Vagas de Tecnologia das principais empresas e dos sites de vagas do Brasil e da Europa, num só lugar.</p>
+      <div id="profile-buttons" class="profile-grid"></div>
+      <ul class="trust">
+        <li><span data-icon="lock"></span>Roda só no seu Mac</li>
+        <li><span data-icon="shield"></span>Sem rastreadores</li>
+        <li><span data-icon="check"></span>Fontes oficiais</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- APLICAÇÃO -->
+  <section id="app" class="screen hidden">
+    <aside class="sidebar">
+      <div class="brand"><svg class="brand-logo" aria-hidden="true"><use href="#radar-logo"/></svg><span class="brand-name">Radar</span></div>
+
+      <button id="profile-card" class="profile-card" type="button" title="Trocar de área">
+        <span class="pc-icon" id="p-icon"></span>
+        <span class="pc-text"><small>Área</small><strong id="p-name"></strong></span>
+        <span class="pc-swap" data-icon="swap"></span>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Seções">
+        <span class="nav-group">Vagas</span>
+        <button class="nav-item" data-tab="companies"><span class="nav-ic"><span data-icon="building"></span></span><span class="nav-label">Empresas</span><span class="nav-count" data-navcount="companies"></span></button>
+        <button class="nav-item" data-tab="sites"><span class="nav-ic"><span data-icon="search"></span></span><span class="nav-label">Sites de vagas</span><span class="nav-count" data-navcount="sites"></span></button>
+        <button class="nav-item" data-tab="applied"><span class="nav-ic"><span data-icon="check"></span></span><span class="nav-label">Já apliquei</span><span class="nav-count" data-navcount="applied"></span></button>
+        <span class="nav-group">Carreira</span>
+        <button class="nav-item" data-tab="cv"><span class="nav-ic"><span data-icon="user"></span></span><span class="nav-label">Meu currículo</span><span class="nav-new">novo</span></button>
+        <button class="nav-item" data-tab="metrics"><span class="nav-ic"><span data-icon="chart"></span></span><span class="nav-label">Métricas e estudos</span></button>
+        <button class="nav-item" data-tab="news"><span class="nav-ic"><span data-icon="news"></span></span><span class="nav-label">Notícias</span></button>
+        <span class="nav-group">Ajustes</span>
+        <button class="nav-item" data-tab="alerts"><span class="nav-ic"><span data-icon="bell"></span></span><span class="nav-label">Alertas</span></button>
+        <button class="nav-item" data-tab="sources"><span class="nav-ic"><span data-icon="info"></span></span><span class="nav-label">Fontes</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button id="logout" class="btn ghost small hidden" type="button"><span data-icon="logout"></span>Sair</button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <!-- topo só no celular -->
+      <header class="mobile-top">
+        <div class="brand"><svg class="brand-logo sm" aria-hidden="true"><use href="#radar-logo"/></svg><span class="brand-name">Radar</span></div>
+        <button id="m-profile" class="chip" type="button"><span data-icon="swap"></span><span id="m-title"></span></button>
+      </header>
+
+      <main id="main">
+        <!-- PAÍS -->
+        <section class="country-bar" aria-label="Escolha o país das vagas">
+          <span class="country-bar-label"><span data-icon="globe"></span>Vagas de</span>
+          <div id="country-tabs" class="country-tabs" role="tablist"></div>
+        </section>
+
+        <header class="page-head">
+          <div class="page-title-row">
+            <span class="page-ic" id="page-ic"></span>
+            <div>
+              <p class="eyebrow" id="page-eyebrow"></p>
+              <h1 id="page-title"></h1>
+            </div>
+          </div>
+          <div class="page-actions">
+            <button id="refresh" class="btn primary" type="button"><span class="spin-wrap"><span data-icon="refresh"></span></span><span class="label">Buscar vagas novas</span></button>
+          </div>
+          <p class="page-sub" id="page-sub"></p>
+        </header>
+
+        <div class="kpis" id="kpis">
+          <button class="kpi" data-goto="companies" data-filter="new"><span class="kpi-ic red"><span data-icon="bell"></span></span><span class="kpi-body"><span class="kpi-label">Novas</span><strong id="st-new">0</strong><span class="kpi-hint">ainda não vistas</span></span></button>
+          <button class="kpi" data-goto="companies"><span class="kpi-ic"><span data-icon="briefcase"></span></span><span class="kpi-body"><span class="kpi-label">Para aplicar</span><strong id="st-open">0</strong><span class="kpi-hint">empresas e sites</span></span></button>
+          <button class="kpi" data-goto="applied"><span class="kpi-ic dark"><span data-icon="check"></span></span><span class="kpi-body"><span class="kpi-label">Já apliquei</span><strong id="st-applied">0</strong><span class="kpi-hint">neste país</span></span></button>
+          <div class="kpi static"><span class="kpi-ic"><span data-icon="clock"></span></span><span class="kpi-body"><span class="kpi-label">Última busca</span><strong id="st-last" class="small-strong">—</strong><span class="kpi-hint" id="st-last-hint"></span></span></div>
+        </div>
+
+        <!-- EMPRESAS -->
+        <section id="tab-companies" class="panel" data-icon-name="building" data-title="Empresas" data-sub="Vagas direto do site de carreiras das principais empresas da área. Presencial, híbrido e remoto. Clique numa vaga para ver os detalhes.">
+          <div class="filters" data-filters="companies"></div>
+          <div class="grid" data-list="companies"></div>
+        </section>
+
+        <!-- SITES DE VAGAS -->
+        <section id="tab-sites" class="panel hidden" data-icon-name="search" data-title="Sites de vagas" data-sub="Busque no LinkedIn, Catho, Gupy, Indeed e outros. Abaixo, as vagas remotas dos sites com API.">
+          <form id="sc-form" class="panel-card sites-search">
+            <div class="card-head"><h2>Buscar direto nos sites</h2><span class="muted small">O site abre no seu navegador, já filtrado.</span></div>
+            <p class="note-country" id="sc-country-note"></p>
+            <div class="filter-row hidden" id="sc-places-row"><span class="filter-label">País</span><div id="sc-places" class="chips"></div></div>
+            <div class="filter-row"><span class="filter-label">Área</span><div id="sc-subareas" class="chips"></div></div>
+            <div class="filter-row"><span class="filter-label">Termo</span><input id="sc-keywords" required minlength="2" maxlength="100" aria-label="Termo da busca"></div>
+            <div class="filter-row"><span class="filter-label">Modalidade</span><div id="sc-modalities" class="chips"></div></div>
+            <div class="filter-row"><span class="filter-label">Tipo</span><div id="sc-contract" class="chips"></div></div>
+            <div class="filter-row"><span class="filter-label"></span><button class="btn" type="submit"><span data-icon="refresh"></span>Atualizar links</button></div>
+            <div id="sc-result" class="site-grid"></div>
+          </form>
+          <div class="section-head">
+            <h2>Vagas remotas dos sites com API</h2>
+            <span class="muted small">Himalayas, Jobicy e Remotive, com descrição.</span>
+          </div>
+          <div class="filters" data-filters="sites"></div>
+          <div class="grid" data-list="sites"></div>
+        </section>
+
+        <!-- MEU CURRÍCULO (só Tecnologia) -->
+        <section id="tab-cv" class="panel hidden" data-icon-name="user" data-title="Meu currículo" data-sub="Coloque suas informações profissionais, veja o que falta para as vagas que você quer e gere um currículo alinhado com o que elas pedem.">
+          <div id="cv-root"></div>
+        </section>
+
+        <!-- MÉTRICAS -->
+        <section id="tab-metrics" class="panel hidden" data-icon-name="chart" data-title="Métricas e plano de estudos" data-sub="O que as vagas pedem do profissional e um plano para conquistar essas habilidades.">
+          <div class="filters-inline">
+            <div id="metrics-country" class="segmented" aria-label="País das métricas"></div>
+            <span class="muted small" id="metrics-note"></span>
+          </div>
+          <div id="metrics-body"></div>
+        </section>
+
+        <!-- NOTÍCIAS -->
+        <section id="tab-news" class="panel hidden" data-icon-name="news" data-title="Notícias" data-sub="O que é importante saber agora na sua área. Manchetes de veículos confiáveis, com link para a matéria original.">
+          <div class="filters slim" id="news-filters"></div>
+          <div class="list-head"><span class="list-count" id="news-count"></span></div>
+          <div class="news-grid" id="news-list"></div>
+        </section>
+
+        <!-- JÁ APLIQUEI -->
+        <section id="tab-applied" class="panel hidden" data-icon-name="check" data-title="Já apliquei" data-sub="Vagas em que você se candidatou. Elas saem das outras listas para não repetir.">
+          <div id="applied-list" class="grid"></div>
+        </section>
+
+        <!-- ALERTAS -->
+        <section id="tab-alerts" class="panel hidden" data-icon-name="bell" data-title="Alertas" data-sub="Busca vagas novas toda semana e avisa com uma notificação no Mac.">
+          <div class="panel-card">
+            <p class="muted small">Funciona com o app aberto no Mac. Se o Mac estava desligado no horário, a busca roda assim que o app abrir.</p>
+            <div id="alerts-box" class="alerts-box"></div>
+          </div>
+        </section>
+
+        <!-- FONTES -->
+        <section id="tab-sources" class="panel hidden" data-icon-name="info" data-title="Fontes" data-sub="De onde vêm as vagas, e o que ficou de fora e por quê.">
+          <div class="panel-card">
+            <div class="card-head"><h2>Empresas</h2></div>
+            <p class="muted small">Vagas tiradas do site de carreiras de cada empresa, pela API pública oficial do sistema de recrutamento que ela usa. Todas foram testadas em 23/11/2026. Uma vaga só aparece se o título tiver relação com o perfil.</p>
+            <div id="companies-list" class="company-chips"></div>
+          </div>
+          <div class="panel-card">
+            <div class="card-head"><h2>Sites de vagas com API</h2></div>
+            <div id="sources-list"></div>
+          </div>
+          <div class="panel-card">
+            <div class="card-head"><h2>O que não está incluído, e por quê</h2></div>
+            <ul class="plain">
+              <li><strong>LinkedIn e Glassdoor:</strong> não têm API pública de busca de vagas, e os termos de uso proíbem coleta automática. O LinkedIn fica nos links de “Sites de vagas”.</li>
+              <li><strong>Gupy:</strong> a API oficial exige um token que só a empresa contratante gera (<a href="https://developers.gupy.io/v2.0/llms.txt" target="_blank" rel="noopener noreferrer">documentação</a>). Por isso fica nos links.</li>
+              <li><strong>Catho, InfoJobs, Nube, Vagas.com, IrishJobs, Jobs.ie:</strong> não encontrei API pública de busca. Também ficam nos links.</li>
+              <li><strong>Google:</strong> a API de busca do Google não aceita novos usuários e será desligada em 2027. O link “Google Vagas” abre o Google no seu navegador.</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <!-- navegação inferior no celular -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Seções"></nav>
+    </div>
+  </section>
+
+  <!-- PAINEL DE DETALHES -->
+  <div id="drawer-backdrop" class="backdrop hidden"></div>
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-label="Detalhes da vaga">
+    <div class="drawer-head">
+      <span class="muted small">Detalhes da vaga</span>
+      <button id="drawer-close" class="icon-btn" type="button" aria-label="Fechar"><span data-icon="x"></span></button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <div id="tip" class="tip hidden" role="tooltip"></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js"></script>
+  <script src="/static/cv.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+# ---- Dados pessoais e locais: NUNCA vão para o GitHub ----
+# Banco de vagas, currículo, alertas, senha do modo rede e backups
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*backup*
+config.json
+*.log
+
+# Segredos e variáveis de ambiente
+.env
+.env.*
+*.pem
+*.key
+
+# Notas e ferramentas locais de IA / planejamento
+CLAUDE.md
+.claude/
+.superpowers/
+docs/superpowers/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+*.tmp
