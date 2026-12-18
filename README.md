@@ -1,8 +1,7 @@
 # Jobs Radar
 
-**A private, local-first job radar for tech roles in Brazil and Europe.** It collects openings from the career pages of large tech companies and from job boards with public APIs, then shows what each role asks for and turns that into a study plan.
+**A private, local-first job radar for tech role.** It collects openings from the career pages of large tech companies and from job boards with public APIs, then shows what each role asks for and turns that into a study plan.
 
-> 🇧🇷 **Resumo em português:** radar de vagas de Tecnologia (Brasil e Europa) que roda só no seu computador. Junta vagas das páginas de carreira das grandes empresas e de sites com API pública. Mostra o país de cada vaga e se ela oferece visto, e o que cada cargo pede. Monta um plano de estudos a partir disso. Nenhum dado seu sai da sua máquina. A interface está em português.
 
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
