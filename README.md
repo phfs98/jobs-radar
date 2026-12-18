@@ -11,20 +11,19 @@
 
 Job hunting across countries means checking dozens of career pages and job boards. Each one has its own filters, and many are full of duplicates. Jobs Radar brings the main sources into one place and keeps your data on your own computer. It does **not** scrape sites that forbid it. For sites without an official API (LinkedIn, Indeed, Glassdoor and others), it builds pre-filled search links instead.
 
-## Features
+The platform includes features such as:
 
-- **Company openings:** about 60 large tech employers in Brazil and Europe, read from their official ATS APIs (Greenhouse, Lever, Ashby, SmartRecruiters).
-- **Remote job boards:** Remotive, Himalayas and Jobicy, used through their public APIs and within their rate limits.
-- **Brazil + Europe:** 10 European countries: Germany, Netherlands, France, Spain, Luxembourg, Switzerland, Ireland, UK, Portugal and Sweden. Every job shows its country.
-- **Visa filter:** finds openings that mention visa sponsorship or relocation help. Jobs that say nothing about visas are still shown.
-- **Areas and roles:** jobs are classified into areas (development, data & AI, cloud/DevOps, QA, support, security, product/UX) and roles (e.g. backend, data engineer, SRE).
-- **Metrics & study plan:** the most requested skills per area and role, from real postings, plus a 12-week study plan with free or official learning resources.
-- **Search shortcuts:** pre-filled links to LinkedIn, Indeed, Glassdoor, Catho, Gupy, EURES and local boards in each country.
-- **Tracking:** mark jobs as applied, and see new jobs since your last visit.
-- **CV builder:** a Brazilian (PT) or European (EN) CV model, compared against the skills the jobs ask for.
-- **Tech news:** a few trusted RSS feeds.
-- **Weekly alerts:** an optional scheduled search, with desktop notifications on macOS.
+- Automatically collecting job opportunities from multiple sources, with weekly alerts.
 
+- Filtering opportunities by professional area, country, and work arrangement.
+
+- Tracking applications and keeping a record of opportunities I've already applied for.
+
+- Generating direct links to job platforms and company career pages.
+
+- Analyzing job market metrics to identify trends and recurring industry requirements.
+
+- CV analysis: Uploading my CV and comparing my current skills and experience against job descriptions to identify missing skills, knowledge gaps, and areas I need to improve to better align my profile with market expectations.
 ## How it works
 
 ```
